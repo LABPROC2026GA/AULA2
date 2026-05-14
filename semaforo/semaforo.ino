@@ -1,26 +1,37 @@
-const int redLed = 2;
-const int yellowLed = 3;
-const int greenLed = 4;
+#include <Adafruit_NeoPixel.h>
+
+// Pino onde o NeoPixel está conectado
+#define PIN_NEOPIXEL 8 
+#define NUMPIXELS 1 
+
+Adafruit_NeoPixel pixels(NUMPIXELS, PIN_NEOPIXEL, NEO_GRB + NEO_KHZ800);
+
+uint32_t VERMELHO = pixels.Color(255, 0, 0);
+uint32_t AMARELO = pixels.Color(255, 255, 0);
+uint32_t VERDE = pixels.Color(0, 255, 0);
+uint32_t DESLIGADO = pixels.Color(0, 0, 0);
 
 void setup() {
-  pinMode(redLed, OUTPUT);
-  pinMode(yellowLed, OUTPUT);
-  pinMode(greenLed, OUTPUT);
+  pixels.begin(); // Inicializa o pino NeoPixel(https://forum.seeedstudio.com/t/xiao-esp32-c3-on-bootloop-when-using-adafruit-neopixel-library/267651)
+  pixels.setBrightness(50); // Define brilho (0-255)
+  pixels.show(); // Apaga o LED inicialmente
 }
 
 void loop() {
-  digitalWrite(redLed, HIGH);
-  digitalWrite(yellowLed, LOW);
-  digitalWrite(greenLed, LOW);
-  delay(4000);
+  // Estado: VERDE
+  setCorSemaforo(VERDE);
+  delay(3000); // Verde por 3 segundos
 
-  digitalWrite(redLed, LOW);
-  digitalWrite(yellowLed, LOW);
-  digitalWrite(greenLed, HIGH);
-  delay(3000);
+  // Estado: AMARELO
+  setCorSemaforo(AMARELO);
+  delay(1000); // Amarelo por 1 segundos
 
-  digitalWrite(redLed, LOW);
-  digitalWrite(yellowLed, HIGH);
-  digitalWrite(greenLed, LOW);
-  delay(1000); 
+  // Estado: VERMELHO
+  setCorSemaforo(VERMELHO);
+  delay(4000); // Vermelho por 4 segundos
+}
+
+void setCorSemaforo(uint32_t cor) {
+  pixels.setPixelColor(0, cor); 
+  pixels.show(); 
 }
